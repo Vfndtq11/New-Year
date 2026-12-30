@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17234b">
+<title>С Новым годом!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--gold:#ffe5a0;--ink:#fff9ef}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;overflow-x:hidden;color:var(--ink);font-family:Manrope,system-ui,sans-serif;background:#101b3c}
+.scene{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,#17234d 0%,#55436c 36%,#d47b78 66%,#f4b77e 100%)}
+.sun{position:absolute;width:min(55vw,430px);aspect-ratio:1;border-radius:50%;left:50%;top:38%;transform:translate(-50%,-50%);background:radial-gradient(circle at 50% 50%,#fff0c1 0 25%,#ffd29a 45%,#ffb18e 66%,#ed9a9b 70%);box-shadow:0 0 90px #ffc18c88}
+.horizon{position:absolute;inset:52% 0 0;background:linear-gradient(180deg,#e7a18d00,#27385b 46%,#101b3c)}
+.mountain{position:absolute;bottom:15%;width:120%;height:34%;left:-10%;background:#29385b;clip-path:polygon(0 100%,0 66%,12% 38%,22% 64%,36% 20%,49% 68%,63% 31%,78% 67%,91% 35%,100% 65%,100% 100%)}
+.mountain.back{bottom:18%;background:#495071;opacity:.65;transform:scaleX(-1);clip-path:polygon(0 100%,0 60%,15% 30%,27% 68%,40% 24%,53% 63%,70% 22%,83% 65%,100% 35%,100% 100%)}
+.forest{position:absolute;bottom:0;left:0;width:100%;height:35%;background:#101b3c;clip-path:polygon(0 100%,0 40%,4% 68%,7% 20%,10% 67%,14% 34%,17% 74%,21% 15%,25% 72%,29% 38%,33% 78%,37% 23%,41% 73%,45% 36%,49% 78%,54% 17%,58% 72%,62% 34%,66% 77%,70% 19%,74% 73%,78% 35%,82% 78%,86% 16%,90% 73%,94% 31%,98% 73%,100% 45%,100% 100%)}
+.forest:after{content:"";position:absolute;inset:70% 0 0;background:#0b1530}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,#080f2b66 100%)}
+.wrap{min-height:100svh;display:grid;place-items:center;padding:34px 18px}
+.card{width:min(100%,680px);position:relative;padding:clamp(28px,6vw,58px);border:1px solid #ffffff55;border-radius:30px;background:linear-gradient(145deg,#ffffff22,#ffffff0b);backdrop-filter:blur(16px);box-shadow:0 24px 90px #080f2b66,inset 0 1px #ffffff55;text-align:center;animation:arrive 1s ease both}
+@keyframes arrive{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:11px;font-weight:800;color:#ffe7bd}
+h1{font-family:"Great Vibes",cursive;font-size:clamp(54px,11vw,88px);line-height:1;margin:18px 0 12px;color:#fff4d8;text-shadow:0 4px 24px #ffcf9c55;font-weight:400}
+.subtitle{font-size:clamp(14px,2.6vw,17px);color:#fff1e2;line-height:1.8;max-width:490px;margin:0 auto}
+.rule{height:1px;width:78px;margin:27px auto;background:linear-gradient(90deg,transparent,#ffe3a2,transparent)}
+.message{font-size:clamp(16px,2.7vw,19px);line-height:1.9;white-space:pre-wrap;color:#fffaf2;max-width:510px;margin:0 auto}
+.signature{font-family:"Great Vibes",cursive;font-size:36px;color:#ffe2a5;margin-top:22px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+button{border:0;border-radius:999px;padding:13px 23px;font:700 13px Manrope,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 25px #080f2b55}
+.primary{background:linear-gradient(135deg,#fff0c6,#f3bd82);color:#47334b}
+.secondary{background:#ffffff18;color:#fff;border:1px solid #ffffff66}
+.editor{display:none;margin-top:24px;text-align:left;padding:18px;border-radius:18px;background:#111b3dbb;border:1px solid #ffffff33}
+.editor.open{display:block}
+label{display:block;font-size:12px;color:#ffe6bf;margin:0 0 8px;font-weight:700}
+input,textarea{width:100%;border:1px solid #ffffff45;border-radius:12px;background:#ffffff12;color:white;padding:12px 14px;font:14px Manrope,sans-serif;outline:none;margin-bottom:14px}
+textarea{min-height:130px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus{border-color:#ffe1a0}
+.hint{font-size:11px;color:#ffffffa8;line-height:1.6;margin:0 0 14px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.flake{position:absolute;top:-20px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.8;filter:drop-shadow(0 0 5px white);animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+.twinkle{position:absolute;color:#fff6d8;opacity:.75;animation:blink 3s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.18;transform:scale(.7)}}
+footer{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.12em;color:#ffffff8a;pointer-events:none}
+@media(max-width:480px){.card{border-radius:24px}.wrap{padding:22px 14px}.eyebrow{letter-spacing:.18em}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="scene"><div class="sun"></div><div class="horizon"></div><div class="mountain back"></div><div class="mountain"></div><div class="forest"></div></div><div class="grain"></div>
+<div class="snow" id="snow"></div>
+<div class="wrap"><main class="card">
+  <div class="eyebrow">A little winter magic · 2027</div>
+  <h1>С Новым годом!</h1>
+  <p class="subtitle">Пусть впереди будет год, который захочется вспоминать.</p>
+  <div class="rule"></div>
+  <p class="message" id="message">Пусть новый год принесёт побольше поводов улыбаться, смелых мечтаний и их красивых исполнений. Желаю тепла даже в самые холодные дни, людей рядом — настоящих, моментов — незабываемых, а чудес — совершенно неожиданных.
+
+Пусть всё хорошее приумножается, а всё лишнее остаётся в прошлом. Счастья, вдохновения и волшебства каждый день!</p>
+  <div class="signature" id="signature">С теплом ✨</div>
+  <div class="actions">
+    <button class="primary" id="editBtn">✦ Изменить поздравление</button>
+    <button class="secondary" id="resetBtn">Вернуть оригинал</button>
+  </div>
+  <section class="editor" id="editor">
+    <label for="messageInput">Текст поздравления</label>
+    <textarea id="messageInput"></textarea>
+    <label for="signatureInput">Подпись</label>
+    <input id="signatureInput" maxlength="70" placeholder="Например: От всей души, Алекс">
+    <p class="hint">Изменения сохраняются в этом браузере на этом устройстве.</p>
+    <div class="actions" style="margin-top:4px">
+      <button class="primary" id="saveBtn">Сохранить</button>
+      <button class="secondary" id="cancelBtn">Отмена</button>
+    </div>
+  </section>
+</main></div>
+<footer>✧ MADE WITH A LITTLE MAGIC ✧</footer>
+<script>
+const originalMessage = document.getElementById('message').textContent;
+const originalSignature = document.getElementById('signature').textContent;
+const messageEl = document.getElementById('message');
+const signatureEl = document.getElementById('signature');
+const editor = document.getElementById('editor');
+const messageInput = document.getElementById('messageInput');
+const signatureInput = document.getElementById('signatureInput');
+function loadSaved(){
+  try{
+    const saved=JSON.parse(localStorage.getItem('new-year-greeting')||'null');
+    if(saved){messageEl.textContent=saved.message;signatureEl.textContent=saved.signature;}
+  }catch(e){}
+}
+function openEditor(){
+  messageInput.value=messageEl.textContent;
+  signatureInput.value=signatureEl.textContent;
+  editor.classList.add('open');
+  document.getElementById('editBtn').textContent='✦ Редактирование';
+  messageInput.focus();
+}
+function closeEditor(){editor.classList.remove('open');document.getElementById('editBtn').textContent='✦ Изменить поздравление';}
+document.getElementById('editBtn').addEventListener('click',()=>editor.classList.contains('open')?closeEditor():openEditor());
+document.getElementById('saveBtn').addEventListener('click',()=>{
+  const message=messageInput.value.trim();
+  if(!message){messageInput.focus();return;}
+  const signature=signatureInput.value.trim()||'С теплом ✨';
+  messageEl.textContent=message;signatureEl.textContent=signature;
+  try{localStorage.setItem('new-year-greeting',JSON.stringify({message,signature}));}catch(e){}
+  closeEditor();
+});
+document.getElementById('cancelBtn').addEventListener('click',closeEditor);
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  messageEl.textContent=originalMessage;signatureEl.textContent=originalSignature;
+  try{localStorage.removeItem('new-year-greeting');}catch(e){}
+  closeEditor();
+});
+loadSaved();
+const snow=document.getElementById('snow');
+for(let i=0;i<75;i++){
+  const f=document.createElement('i');f.className='flake';
+  const size=2+Math.random()*4;
+  f.style.left=Math.random()*100+'%';f.style.width=size+'px';f.style.height=size+'px';
+  f.style.opacity=(.25+Math.random()*.7).toFixed(2);
+  f.style.animationDuration=(7+Math.random()*13)+'s';
+  f.style.animationDelay=(-Math.random()*20)+'s';
+  f.style.setProperty('--drift',(Math.random()*150-75)+'px');
+  snow.appendChild(f);
+}
+for(let i=0;i<16;i++){
+ const s=document.createElement('span');s.className='twinkle';s.textContent='✦';
+ s.style.left=Math.random()*100+'%';s.style.top=Math.random()*75+'%';
+ s.style.fontSize=(8+Math.random()*12)+'px';s.style.animationDelay=(Math.random()*4)+'s';
+ document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
